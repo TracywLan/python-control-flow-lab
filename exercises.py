@@ -47,7 +47,7 @@ def check_letter():
     else:
         print(f"The letter {letter} is a consonant")
 # Call the function
-# check_letter()
+check_letter()
 
 
 # Exercise 2: Old enough to vote?
@@ -76,7 +76,7 @@ def check_voting_eligibility():
     # Your control flow logic goes here
 
 # Call the function
-# check_voting_eligibility()
+check_voting_eligibility()
 
 
 # Exercise 3: Calculate Dog Years
@@ -107,7 +107,7 @@ def calculate_dog_years():
         dog_year = ((dog_age - 2) * 7) + 20
         print(f"The dog's age in dog years is {dog_year}")
 # Call the function
-# calculate_dog_years()
+calculate_dog_years()
 
 
 # Exercise 4: Weather Advice
@@ -141,7 +141,7 @@ def weather_advice():
         print("Wear light clothing.")
 
 # Call the function
-# weather_advice()
+weather_advice()
 
 
 # Exercise 5: What's the Season?
@@ -217,9 +217,26 @@ determine_season()
 # - Use a for loop with a range to limit guesses to five.
 # - Use logical AND, OR, and NOT to check conditions and provide appropriate feedback.
 
-# def guess_number():
-#     # Your control flow logic goes here
+def guess_number():
+    # Your control flow logic goes here
+    target = 43
+    
 
-# # Call the function
-# guess_number()
+    for attempts in range(5):
+        guess = input("Enter a number from 1 to 100: ")
+        int_guess = int(guess)
+
+        if int_guess < target:
+            print("Guess is too low")
+        elif int_guess > target:
+            print("Guess is too high")
+        else:
+            print("You got it!!")
+            return
+        
+        print(f"{4 - attempts} guesses remaining!")
+    print(f"Oops, the number was {target}")
+
+# Call the function
+guess_number()
 
