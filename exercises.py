@@ -47,7 +47,7 @@ def check_letter():
     else:
         print(f"The letter {letter} is a consonant")
 # Call the function
-check_letter()
+# check_letter()
 
 
 # Exercise 2: Old enough to vote?
@@ -67,10 +67,16 @@ check_letter()
 # - Use a conditional statement to check if the age meets the minimum voting age requirement.
 
 def check_voting_eligibility():
+    age = int(input("Please enter your age: "))
+    voting_age = 18
+    if age >= voting_age:
+        print("You are eligible to vote")
+    else:
+        print("You are NOT eligible to vote!")
     # Your control flow logic goes here
 
 # Call the function
-check_voting_eligibility()
+# check_voting_eligibility()
 
 
 # Exercise 3: Calculate Dog Years
@@ -91,10 +97,16 @@ check_voting_eligibility()
 # - Convert the string input to an integer using `int()`.
 # - Apply conditional logic to perform the correct age calculation based on the dog's age.
 
-# def calculate_dog_years():
-#     # Your control flow logic goes here
-
-# # Call the function
+def calculate_dog_years():
+    # Your control flow logic goes here
+    dog_age = int(input("Input the dog's age: "))
+    if dog_age <= 2:
+        dog_year = dog_age * 10
+        print(f"The dog's age in dog years is {dog_year}")
+    else:
+        dog_year = ((dog_age - 2) * 7) + 20
+        print(f"The dog's age in dog years is {dog_year}")
+# Call the function
 # calculate_dog_years()
 
 
@@ -114,10 +126,21 @@ check_voting_eligibility()
 # Hints:
 # - Use logical operators (`AND`, `OR`, `NOT`) in your if statements to handle multiple conditions.
 
-# def weather_advice():
-#     # Your control flow logic goes here
+def weather_advice():
+    # Your control flow logic goes here
+    is_cold = input("Is it cold today? (yes/no)")
+    is_raining = input("Is it raining today? (yes/no)")
 
-# # Call the function
+    if is_cold and is_raining:
+        print("Wear a waterproof coat.")
+    elif is_cold and not is_raining:
+        print ("Wear a warm coat.")
+    elif not is_cold and is_raining:
+        print("Carry an umbrella.")
+    elif not is_cold and not is_raining:
+        print("Wear light clothing.")
+
+# Call the function
 # weather_advice()
 
 
@@ -140,11 +163,40 @@ check_voting_eligibility()
 # - Adjust the season based on the day of the month when needed.
 # - Ensure to validate input formats and handle unexpected inputs gracefully.
 
-# def determine_season():
-#     # Your control flow logic goes here
+def determine_season():
+    # Your control flow logic goes here
+    month = input("Enter the month of the year (Jan - Dec): ")
+    day = input("Enter the day of the month: ")
 
-# # Call the function
-# determine_season()
+    day_num = int(day)
+
+    if (month in ['Dec', 'Jan', 'Feb', 'Mar'] and 
+        ((month == 'Dec' and day_num >= 21) or 
+        (month == 'Jan') or 
+        (month == 'Feb') or 
+        (month == 'Mar' and day_num <= 19))):
+        season = "Winter"
+    
+    elif (month in ['Mar', 'Apr', 'May', 'Jun'] and 
+        ((month == 'Mar' and day_num >= 20) or 
+        (month == 'Apr') or 
+        (month == 'May') or 
+        (month == 'Jun' and day_num <= 20))):
+        season = "Spring"
+    
+    elif (month in ['Jun', 'Jul', 'Aug', 'Sep'] and 
+        ((month == 'Jun' and day_num >= 21) or 
+        (month == 'Jul') or 
+        (month == 'Aug') or 
+        (month == 'Sep' and day_num <= 21))):
+        season = "Summer"
+    else:
+        season = "Fall"    
+    
+    print(f"{month} {day} is in {season}.")
+
+# Call the function
+determine_season()
 
 
 # Exercise 6: Number Guessing Game
